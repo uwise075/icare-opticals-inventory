@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://10.75.239.164:8000/api/"
+  baseURL: "http://127.0.0.1:8000/api/",
 });
 
 api.interceptors.request.use((config) => {
@@ -24,14 +24,9 @@ api.interceptors.request.use((config) => {
 });
 
 export const getProducts = () => api.get("products/");
-
-export const addProduct = (product) =>
-  api.post("products/", product);
-
+export const addProduct = (product) => api.post("products/", product);
 export const updateProduct = (id, product) =>
   api.patch(`products/${id}/`, product);
-
-export const deleteProduct = (id) =>
-  api.delete(`products/${id}/`);
+export const deleteProduct = (id) => api.delete(`products/${id}/`);
 
 export default api;
