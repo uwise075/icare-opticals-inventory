@@ -1651,3 +1651,60 @@ tbody tr:last-child td {
     display: none !important;
   }
 }
+
+
+/* DASHBOARD CARD ALIGNMENT FIX */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  align-items: stretch;
+}
+
+.stat-card {
+  min-height: 135px;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-card p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stat-card h2 {
+  margin: 0;
+  color: #173b8f;
+  font-family: 'Manrope', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.stat-icon {
+  top: 17px;
+  right: 17px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+@media (max-width: 1150px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
